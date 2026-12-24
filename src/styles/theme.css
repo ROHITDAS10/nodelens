@@ -1,0 +1,36 @@
+:root {
+  /* Backgrounds */
+  --color-background: #171B24;
+  --color-surface: #202633;
+  --color-surface-elevated: #283142;
+
+  /* Dividers */
+  --color-border: #354052;
+
+  /* Accents */
+  --color-primary: #82AFFF;
+  --color-secondary: #8FB8C9;
+
+  /* Text */
+  --color-text-primary: #E4E9F1;
+  --color-text-secondary: #A0AABA;
+  --color-text-muted: #778296;
+
+  /* Status */
+  --color-success: #8BC9A4;
+  --color-warning: #E6B86A;
+  --color-danger: #E58B91;
+
+  /* Interaction */
+  --color-primary-hover: #A0C2FF;
+  --color-selection: #344967;
+  --color-disabled: #687386;
+
+  /* Typography */
+  --font-ui: "DM Sans", sans-serif;
+  --font-mono: "DM Sans", sans-serif;
+
+  /* Layout */
+  --content-width: 1440px;
+  --page-gutter: 6%;
+}

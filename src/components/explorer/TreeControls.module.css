@@ -1,0 +1,28 @@
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+}
+
+.controlButton {
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  transition: color 160ms ease;
+}
+
+.controlButton:hover {
+  color: var(--color-primary);
+}
+
+.separator {
+  color: var(--color-border);
+  font-size: 1rem;
+  user-select: none;
+}
