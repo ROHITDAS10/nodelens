@@ -30,3 +30,4 @@ workers/.wrangler/
 
 # Nodelens terminal npx output
 nodelens-output.xml
+milestone.md
