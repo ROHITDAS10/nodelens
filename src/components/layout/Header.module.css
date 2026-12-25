@@ -14,22 +14,17 @@
   gap: 11px;
   color: var(--color-text-primary);
   text-decoration: none;
-  font-size: 12px;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.18em;
 }
 
 .brandMark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 31px;
-  height: 31px;
-  border: 1px solid var(--color-primary);
-  border-radius: 50%;
-  color: var(--color-primary);
-  font-size: 15px;
-  letter-spacing: -0.06em;
+  display: block;
+  width: 5vw;
+  height: 5vh;
+  border-radius: 6px;
+  object-fit: contain;
 }
 
 .actions {

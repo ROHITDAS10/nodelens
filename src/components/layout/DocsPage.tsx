@@ -263,9 +263,9 @@ export default function DocsPage({
               Report a bug
             </a>
             <a
-              href={`${baseRepoUrl}/issues/new?labels=enhancement`}
+              href={`${baseRepoUrl}/discussions`}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               Share feedback
             </a>

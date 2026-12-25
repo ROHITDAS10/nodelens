@@ -23,7 +23,11 @@ export default function Header({
           onLogoClick();
         }}
       >
-        <span className={styles.brandMark}>N.</span>
+        <img
+          src="/nodelens.svg"
+          alt="NodeLens"
+          className={styles.brandMark}
+        />
         <span>NODELENS</span>
       </a>
 
