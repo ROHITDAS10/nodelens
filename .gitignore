@@ -27,3 +27,6 @@ workers/.wrangler/
 *.njsproj
 *.sln
 *.sw?
+
+# Nodelens terminal npx output
+nodelens-output.xml

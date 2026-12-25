@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useProject } from "../hooks/useProject";
 import { useTokenEstimate } from "../hooks/useTokenEstimate";
@@ -8,7 +8,8 @@ import { useWorkspaceHistory } from "../hooks/useWorkspaceHistory";
 
 import Header from "../components/layout/Header";
 import Home from "../components/layout/Home";
-import DocsModal from "../components/layout/DocsModal";
+import DocsPage from "../components/layout/DocsPage";
+import TerminalCliIntegration from "../components/layout/Terminal_cli_integration";
 
 import StatsBar from "../components/stats/StatsBar";
 import FileAnalyticsView from "../components/stats/FileAnalyticsView";
@@ -23,10 +24,40 @@ import CopyButton from "../components/output/CopyButton";
 
 import styles from "./App.module.css";
 
-const REPO_URL = "https://github.com/ROHITDAS10";
+const REPO_URL = "https://github.com/ROHITDAS10/nodelens";
+const AUTHOR_URL = "https://github.com/ROHITDAS10";
+const DOCS_HASH = "#docs";
+
+type DocsSection =
+  | "overview"
+  | "cli"
+  | "scoping"
+  | "privacy"
+  | "terms"
+  | "feedback";
+
+function isDocsHash(): boolean {
+  return (
+    window.location.hash === DOCS_HASH ||
+    window.location.hash.startsWith(`${DOCS_HASH}-`)
+  );
+}
+
+function getDocsSectionFromHash(): DocsSection {
+  const hash = window.location.hash.replace(/^#/, "");
+  if (hash === "docs-cli") return "cli";
+  if (hash === "docs-scoping") return "scoping";
+  if (hash === "docs-privacy") return "privacy";
+  if (hash === "docs-terms") return "terms";
+  if (hash === "docs-feedback") return "feedback";
+  return "overview";
+}
 
 function App() {
-  const [docsOpen, setDocsOpen] = useState(false);
+  const [isDocsRoute, setIsDocsRoute] = useState<boolean>(() => isDocsHash());
+  const [docsSection, setDocsSection] = useState<DocsSection>(() =>
+    getDocsSectionFromHash()
+  );
 
   const {
     project,
@@ -40,6 +71,47 @@ function App() {
   } = useProject();
 
   const { clearWorkspace } = useWorkspaceHistory(project?.name, clearProject);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setIsDocsRoute(isDocsHash());
+      setDocsSection(getDocsSectionFromHash());
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  const openDocs = () => {
+    if (window.location.hash !== DOCS_HASH) {
+      window.location.hash = DOCS_HASH;
+    }
+    setIsDocsRoute(true);
+    setDocsSection("overview");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const closeDocs = () => {
+    if (window.history.length > 1 && isDocsHash()) {
+      window.history.back();
+      return;
+    }
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.search
+    );
+    setIsDocsRoute(false);
+  };
+
+  const handleLogoClick = () => {
+    if (isDocsRoute) {
+      closeDocs();
+      return;
+    }
+    if (project) {
+      clearWorkspace();
+    }
+  };
 
   const {
     selectedIds,
@@ -80,23 +152,27 @@ function App() {
     <main className={styles.app}>
       <Header
         repoUrl={REPO_URL}
-        onDocsClick={() => setDocsOpen(true)}
-        onLogoClick={project ? clearWorkspace : undefined}
+        onDocsClick={openDocs}
+        onLogoClick={project || isDocsRoute ? handleLogoClick : undefined}
       />
 
-      <DocsModal
-        open={docsOpen}
-        onClose={() => setDocsOpen(false)}
-        repoUrl={REPO_URL}
-      />
-
-      {!project ? (
-        <Home
-          onImportFiles={importProject}
-          onImportEntries={importEntries}
-          isProcessing={isProcessing}
-          error={error}
+      {isDocsRoute ? (
+        <DocsPage
+          onBack={closeDocs}
+          repoUrl={REPO_URL}
+          authorUrl={AUTHOR_URL}
+          initialSection={docsSection}
         />
+      ) : !project ? (
+        <>
+          <Home
+            onImportFiles={importProject}
+            onImportEntries={importEntries}
+            isProcessing={isProcessing}
+            error={error}
+          />
+          <TerminalCliIntegration />
+        </>
       ) : (
         <section className={styles.workspace}>
           {error && (

@@ -1,0 +1,267 @@
+.docSection {
+  width: 100%;
+  padding: 72px 7% 92px;
+  border-top: 1px solid var(--color-border);
+}
+
+.docHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+}
+
+.docHeader h2 {
+  margin: 12px 0 0;
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  max-width: 460px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+.inlineCode {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  padding: 1px 6px;
+  border: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.docGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.terminalPanel {
+  border: 1px solid var(--color-border);
+}
+
+.tabBar {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tab {
+  padding: 12px 16px;
+  border: 0;
+  border-right: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+}
+
+.tabActive {
+  color: inherit;
+  background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+
+.terminalBody {
+  padding: 22px;
+  border-bottom: 1px solid var(--color-border);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-primary) 7%, transparent),
+    transparent 75%
+  );
+}
+
+.cmdLine {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 42%, var(--color-border));
+  border-left: 3px solid var(--color-primary);
+  background: rgba(0, 0, 0, 0.32);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
+
+.prompt {
+  color: var(--color-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cmdText {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.copyButton {
+  padding: 8px 16px;
+  border: 1px solid var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 20%, transparent);
+  color: inherit;
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 140ms ease, transform 140ms ease, color 140ms ease;
+}
+
+.copyButton:hover,
+.copyButtonCopied {
+  background: var(--color-primary);
+  color: #0b0e14;
+  transform: translateY(-1px);
+}
+
+.cmdMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 13px;
+}
+
+.cmdNote {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.outputBadge {
+  padding: 3px 9px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  color: inherit;
+}
+
+.previewBlock {
+  padding: 18px 22px 22px;
+}
+
+.previewMeta {
+  display: flex;
+  justify-content: space-between;
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--color-text-secondary);
+  margin-bottom: 10px;
+}
+
+.pre {
+  margin: 0;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.notesColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.notesList {
+  border: 1px solid var(--color-border);
+}
+
+.noteRow {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.noteRow:last-child {
+  border-bottom: 0;
+}
+
+.index {
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--color-primary);
+}
+
+.noteRow h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.noteRow p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.gotchaBox {
+  padding: 18px 20px;
+  border: 1px solid var(--color-border);
+}
+
+.gotchaLabel {
+  display: inline-block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.gotchaBox p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 900px) {
+  .docHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .docGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .docSection {
+    padding: 52px 6% 68px;
+  }
+}

@@ -76,6 +76,7 @@ export default function Home({
           </div>
 
           <FilePicker onFilesSelected={onImportFiles} />
+          
         </div>
 
         <div className={styles.importFooter}>

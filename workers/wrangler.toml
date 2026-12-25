@@ -3,4 +3,4 @@ main = "src/index.ts"
 compatibility_date = "2025-01-01"
 
 [vars]
-ALLOWED_ORIGINS = "http://localhost:5173,https://nodelens.pages.dev"
+ALLOWED_ORIGINS = "https://nodelens-b9l.pages.dev,http://localhost:5173"
