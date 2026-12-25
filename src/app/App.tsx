@@ -21,6 +21,7 @@ import IgnoredFiles from "../components/explorer/IgnoredFiles";
 import OutputModeSelector from "../components/output/OutputModeSelector";
 import OutputPanel from "../components/output/OutputPanel";
 import CopyButton from "../components/output/CopyButton";
+import DownloadXmlButton from "../components/output/DownloadXmlButton";
 
 import styles from "./App.module.css";
 
@@ -247,13 +248,20 @@ function App() {
             <OutputPanel output={output} />
 
             <div className={styles.copyArea}>
+              <div className={styles.copyArea}>
               <CopyButton output={output} />
+              <DownloadXmlButton
+                output={output}
+                projectName={project.name}
+                mode={mode}
+              />
+            </div>
             </div>
           </section>
 
           <footer className={styles.workspaceFooter}>
             <span>NODELENS</span>
-            <span>EMPHIRICAL · YOUR CODE STAYS YOURS</span>
+            <span>EMPIRICAL · YOUR CODE STAYS YOURS</span>
           </footer>
         </section>
       )}

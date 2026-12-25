@@ -70,7 +70,7 @@ export default function TerminalCliIntegration() {
     <section className={styles.docSection} aria-labelledby="cli-docs-heading">
       <div className={styles.docHeader}>
         <div>
-          <span className={styles.eyebrow}>CLI REFERENCE</span>
+          <span className={styles.eyebrow}>CLI INTEGRATION</span>
           <h2 id="cli-docs-heading">Pack from the terminal in one shot.</h2>
         </div>
         <p className={styles.lead}>
@@ -150,18 +150,6 @@ export default function TerminalCliIntegration() {
             ))}
           </div>
 
-          <div className={styles.gotchaBox}>
-            <span className={styles.gotchaLabel}>LOCAL MONOREPO TIP</span>
-            <p>
-              If a workspace&apos;s root{" "}
-              <code className={styles.inlineCode}>package.json</code> shares the{" "}
-              <code className={styles.inlineCode}>nodelens</code> name without a{" "}
-              <code className={styles.inlineCode}>bin</code> field, run from a
-              subfolder or rename the root app package so{" "}
-              <code className={styles.inlineCode}>npx</code> doesn&apos;t shadow
-              the CLI.
-            </p>
-          </div>
         </aside>
       </div>
     </section>

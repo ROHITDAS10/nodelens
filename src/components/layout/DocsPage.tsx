@@ -141,8 +141,10 @@ export default function DocsPage({
             </li>
             <li>
               <strong>Export &amp; iterate:</strong> Copy the generated context
-              into your chat or coding agent, then re-pack only after making
-              changes.
+              into your chat or coding agent, or download a{" "}
+              <code>.xml</code> file for models like Claude that handle attached
+              files more reliably than huge pasted prompts—then re-pack only
+              after making changes.
             </li>
           </ol>
         </section>
@@ -152,7 +154,9 @@ export default function DocsPage({
           <p>
             When you already know which folder matters, the CLI is the fastest
             path. It runs locally and writes a portable XML bundle you can
-            attach or paste into your workflow.
+            attach directly—matching the <code>Download .xml</code> action in the
+            workspace for assistants that prefer file uploads over giant chat
+            pastes.
           </p>
 
           <div className={styles.tabRow} role="tablist" aria-label="CLI commands">
